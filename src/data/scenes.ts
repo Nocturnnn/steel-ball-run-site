@@ -1,5 +1,6 @@
 import gyro from "../assets/Gyro.png";
 import valentine from "../assets/Lucy.png";
+import diego from "../assets/Diego.png";
 import johnny from "../assets/Johnny.png";
 
 export type Scene = {
@@ -83,8 +84,36 @@ export const scenes: Scene[] = [
     image: valentine,
   },
   {
-    id: "johnny",
+    id: "diego",
     index: "03",
+    chapter: "Emerald Predation Rhapsody",
+    name: "Diego Brando",
+    title: "The feral aristocrat in green",
+    subtitle:
+      "Esmeralda viva, ouro cerimonial e uma presenca predatoria que transforma a corrida em caçada elegante.",
+    description:
+      "Diego injeta tensao afiada no percurso. A composicao fica mais nobre e mais selvagem ao mesmo tempo, com brilho dourado, contraste quente e uma energia comprimida que parece pronta para saltar da tela.",
+    quote: "Este capitulo precisa respirar como luxo predatorio e impulso contido.",
+    era: "Victorian regalia / predatory sprint",
+    mood: "Verde imperial, ouro vivo e sombra felina",
+    stats: [
+      { label: "Presence", value: "Predatory Nobility" },
+      { label: "Glow", value: "Emerald Brass" },
+      { label: "Tempo", value: "Coiled Pursuit" },
+    ],
+    traits: ["Emerald regalia", "Feral focus", "Golden menace"],
+    cta: "Release the emerald pursuit",
+    accent: "#2ea88f",
+    accentStrong: "#f2c55d",
+    accentSoft: "#7b651c",
+    bgDeep: "#090b08",
+    bgMid: "#162018",
+    glow: "#f0d36b",
+    image: diego,
+  },
+  {
+    id: "johnny",
+    index: "04",
     chapter: "Blue Horizon Benediction",
     name: "Johnny Joestar",
     title: "The silent skybound heir",
