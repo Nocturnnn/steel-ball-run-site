@@ -1,0 +1,226 @@
+/* rainbow.css */
+
+.rainbow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rainbow-layer__arc,
+.rainbow-layer__wave,
+.rainbow-layer__glow {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* arco-iris principal */
+.rainbow-layer__arc {
+  left: 50%;
+  top: -4%;
+  width: 145vw;
+  height: 100vh;
+  transform: translateX(-50%) rotate(-7deg);
+  border-radius: 50%;
+  opacity: 0.42;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0 40.5%,
+    rgba(255, 0, 120, 0.42) 41.2% 42.8%,
+    rgba(255, 120, 0, 0.4) 43% 44.7%,
+    rgba(255, 225, 0, 0.34) 44.9% 46.5%,
+    rgba(80, 255, 120, 0.34) 46.7% 48.3%,
+    rgba(80, 220, 255, 0.34) 48.5% 50.1%,
+    rgba(90, 130, 255, 0.38) 50.3% 52%,
+    rgba(190, 100, 255, 0.4) 52.2% 53.9%,
+    transparent 55%
+  );
+  filter: blur(10px) saturate(1.3) brightness(1.08) contrast(1.1)
+    drop-shadow(0 0 18px rgba(255, 255, 255, 0.12))
+    drop-shadow(0 0 36px rgba(120, 200, 255, 0.12));
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.96) 42%,
+    rgba(0, 0, 0, 0.62) 66%,
+    rgba(0, 0, 0, 0.18) 80%,
+    transparent 90%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.96) 42%,
+    rgba(0, 0, 0, 0.62) 66%,
+    rgba(0, 0, 0, 0.18) 80%,
+    transparent 90%
+  );
+  animation: rainbowDrift 12s ease-in-out infinite;
+}
+
+/* brilho atmosferico de apoio */
+.rainbow-layer__wave {
+  left: 50%;
+  width: 170vw;
+  border-radius: 999px;
+  mix-blend-mode: screen;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 0, 120, 0.28),
+    rgba(255, 140, 0, 0.24) 16%,
+    rgba(255, 225, 0, 0.2) 30%,
+    rgba(80, 255, 120, 0.18) 45%,
+    rgba(80, 220, 255, 0.18) 60%,
+    rgba(90, 130, 255, 0.24) 76%,
+    rgba(190, 100, 255, 0.28) 90%,
+    rgba(255, 0, 120, 0.24)
+  );
+  background-size: 180% 100%;
+  filter: blur(18px) saturate(1.28);
+}
+
+.rainbow-layer__wave--primary {
+  top: 17vh;
+  height: 18vh;
+  opacity: 0.16;
+  transform: translateX(-50%) rotate(-6deg);
+  clip-path: polygon(
+    0 54%,
+    6% 44%,
+    12% 58%,
+    18% 46%,
+    24% 60%,
+    30% 45%,
+    36% 59%,
+    42% 47%,
+    48% 61%,
+    54% 46%,
+    60% 58%,
+    66% 44%,
+    72% 57%,
+    78% 45%,
+    84% 56%,
+    90% 43%,
+    100% 54%,
+    100% 100%,
+    0 100%
+  );
+  animation: rainbowWavePrimary 13s ease-in-out infinite;
+}
+
+.rainbow-layer__wave--secondary {
+  top: 25vh;
+  height: 13vh;
+  opacity: 0.12;
+  transform: translateX(-50%) rotate(-5deg);
+  clip-path: polygon(
+    0 50%,
+    8% 62%,
+    16% 45%,
+    24% 60%,
+    32% 44%,
+    40% 58%,
+    48% 46%,
+    56% 61%,
+    64% 45%,
+    72% 59%,
+    80% 43%,
+    88% 57%,
+    100% 49%,
+    100% 100%,
+    0 100%
+  );
+  animation: rainbowWaveSecondary 16s ease-in-out infinite;
+}
+
+.rainbow-layer__glow {
+  inset: 0;
+  opacity: 0.46;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 100, 190, 0.22), transparent 13%),
+    radial-gradient(circle at 31% 14%, rgba(255, 190, 90, 0.18), transparent 12%),
+    radial-gradient(circle at 47% 11%, rgba(255, 245, 120, 0.18), transparent 12%),
+    radial-gradient(circle at 59% 12%, rgba(120, 255, 170, 0.18), transparent 14%),
+    radial-gradient(circle at 72% 16%, rgba(120, 220, 255, 0.19), transparent 14%),
+    radial-gradient(circle at 86% 22%, rgba(180, 120, 255, 0.18), transparent 14%);
+  filter: blur(30px) saturate(1.16);
+  animation: rainbowGlow 9s ease-in-out infinite;
+}
+
+@keyframes rainbowDrift {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-7deg) scale(1);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translateX(-49.3%) rotate(-4.5deg) scale(1.028);
+    opacity: 0.5;
+  }
+}
+
+@keyframes rainbowGlow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.52;
+  }
+}
+
+@keyframes rainbowWavePrimary {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-6deg) translateY(0) scaleX(1) scaleY(0.96);
+    background-position: 0% 50%;
+    opacity: 0.14;
+  }
+  50% {
+    transform: translateX(-48.6%) rotate(-4deg) translateY(1.8vh) scaleX(1.02) scaleY(1.08);
+    background-position: 100% 50%;
+    opacity: 0.2;
+  }
+}
+
+@keyframes rainbowWaveSecondary {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-5deg) translateY(0) scaleX(1.02) scaleY(0.92);
+    background-position: 100% 50%;
+    opacity: 0.1;
+  }
+  50% {
+    transform: translateX(-51.2%) rotate(-7deg) translateY(-1.4vh) scaleX(0.98) scaleY(1.06);
+    background-position: 0% 50%;
+    opacity: 0.16;
+  }
+}
+
+@media (max-width: 760px) {
+  .rainbow-layer__arc {
+    width: 190vw;
+    top: -8%;
+    opacity: 0.34;
+  }
+
+  .rainbow-layer__wave--primary {
+    top: 20vh;
+    height: 15vh;
+    opacity: 0.13;
+  }
+
+  .rainbow-layer__wave--secondary {
+    top: 27vh;
+    height: 11vh;
+    opacity: 0.1;
+  }
+
+  .rainbow-layer__glow {
+    opacity: 0.34;
+  }
+}

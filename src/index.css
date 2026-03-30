@@ -1,0 +1,56 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+  font-family: Manrope, system-ui, sans-serif;
+  color: #f5f1e8;
+  background: #0b0a0d;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --accent: #d7a84c;
+  --accent-rgb: 215, 168, 76;
+  --accent-strong: #f0c96c;
+  --accent-soft: #60302b;
+  --bg-deep: #120f0d;
+  --bg-mid: #211510;
+  --glow: #f4bd61;
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --text-main: #f6f0e8;
+  --text-soft: rgba(246, 240, 232, 0.74);
+  --shadow-deep: 0 36px 120px rgba(0, 0, 0, 0.38);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: rgba(var(--accent-rgb), 0.55) rgba(255, 255, 255, 0.06);
+}
+
+body {
+  background: #0b0a0d;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
