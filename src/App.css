@@ -1023,3 +1023,49 @@
     width: min(100%, 500px);
   }
 }
+
+@media (max-width: 1100px) {
+  .opening-card {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .opening-card__content {
+    overflow: visible;
+  }
+
+  .opening-card__media {
+    min-height: clamp(18rem, 58vw, 26rem);
+    padding: 0.25rem 1rem 0.5rem;
+  }
+
+  .opening-card__frame {
+    width: min(100%, 440px);
+    margin: 0 auto;
+  }
+
+  .opening-card__frame-inner img {
+    max-height: min(54svh, 24rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .opening-card__media {
+    min-height: clamp(16rem, 72vw, 22rem);
+    padding: 0 0.75rem 0.35rem;
+  }
+
+  .opening-card__caption {
+    top: 0.65rem;
+    right: 0.65rem;
+  }
+
+  .opening-card__frame {
+    width: min(100%, 380px);
+    padding: 0.75rem;
+  }
+
+  .opening-card__frame-inner img {
+    max-height: min(50svh, 20rem);
+  }
+}
