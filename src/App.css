@@ -1,9 +1,11 @@
 .app-shell {
   min-height: 100vh;
+  max-width: 100%;
   color: var(--text-main);
   background: linear-gradient(180deg, var(--bg-mid), var(--bg-deep));
   position: relative;
   isolation: isolate;
+  overflow-x: clip;
   transition:
     background 0.9s ease,
     color 0.5s ease;
@@ -483,6 +485,7 @@
 .opening-card__media {
   position: relative;
   z-index: 1;
+  min-width: 0;
 }
 
 .opening-card__content {
@@ -497,6 +500,7 @@
 
 .opening-card__copy {
   max-width: 35rem;
+  min-width: 0;
   min-height: 0;
   flex-shrink: 0;
 }
@@ -866,6 +870,11 @@
   align-items: flex-end;
   justify-content: center;
   padding: 0 1.5rem 2rem;
+  scroll-margin-top: 6rem;
+}
+
+.scene-trigger__card {
+  display: none;
 }
 
 .scene-trigger__meta {
@@ -916,9 +925,27 @@
 
 @media (max-width: 760px) {
   .navbar {
-    width: calc(100% - 1rem);
-    grid-template-columns: 1fr auto;
-    padding-right: 0.85rem;
+    top: 0.5rem;
+    width: auto;
+    max-width: calc(100% - 0.75rem);
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.35rem 0.55rem 0.35rem 0.6rem;
+  }
+
+  .navbar__brand {
+    gap: 0.4rem;
+    justify-self: center;
+  }
+
+  .navbar__dot {
+    width: 0.42rem;
+    height: 0.42rem;
+  }
+
+  .navbar__title {
+    font-size: 0.88rem;
   }
 
   .navbar__nav {
@@ -926,16 +953,31 @@
   }
 
   .navbar__actions {
-    gap: 0.45rem;
+    gap: 0.28rem;
+    justify-self: center;
   }
 
   .navbar__audio {
-    width: 2.2rem;
-    height: 2.2rem;
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .navbar__audio svg {
+    width: 0.9rem;
+    height: 0.9rem;
   }
 
   .navbar__chapter {
-    padding-left: 0.75rem;
+    gap: 0.35rem;
+    padding-left: 0.4rem;
+  }
+
+  .navbar__chapter span {
+    display: none;
+  }
+
+  .navbar__chapter strong {
+    font-size: 0.92rem;
   }
 
   .hero,
@@ -952,6 +994,12 @@
     padding: 1.6rem 1.2rem;
   }
 
+  .opening-card__content h1 {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 0.92;
+  }
+
   .opening-card__detail-grid,
   .opening-card__stats {
     grid-template-columns: 1fr;
@@ -963,6 +1011,44 @@
 
   .scene-trigger {
     min-height: 70vh;
+  }
+
+  .hero {
+    display: none;
+  }
+
+  .chapter-experience {
+    min-height: auto;
+  }
+
+  .chapter-experience__sticky {
+    display: none;
+  }
+
+  .chapter-experience__track {
+    display: grid;
+    gap: 1rem;
+    padding: 4.35rem 0 1rem;
+  }
+
+  .scene-trigger {
+    min-height: auto;
+    display: block;
+    padding: 0 0.75rem;
+    scroll-margin-top: 4.6rem;
+  }
+
+  .scene-trigger__card {
+    display: block;
+  }
+
+  .scene-trigger__meta {
+    display: none;
+  }
+
+  .opening-card--inline {
+    margin: 0;
+    overflow: hidden;
   }
 
   .app-shell--intro-active .navbar,
