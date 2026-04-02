@@ -7,6 +7,7 @@ import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { IntroOverlay, type IntroStage } from "./components/IntroOverlay";
 import { SceneSection } from "./components/SceneSection";
+import { SteelBallLayer } from "./components/SteelBallLayer";
 import { scenes } from "./data/scenes";
 import { useActiveScene } from "./hooks/useActiveScene";
 
@@ -26,6 +27,7 @@ function App() {
   const [introStage, setIntroStage] = useState<AppIntroStage>("idle");
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const chapterExperienceRef = useRef<HTMLElement>(null);
   const ids = scenes.map((scene) => scene.id);
   const activeSceneId = useActiveScene(ids);
 
@@ -141,6 +143,7 @@ function App() {
         <div className="rainbow-layer__wave rainbow-layer__wave--secondary" />
         <div className="rainbow-layer__glow" />
       </div>
+      <SteelBallLayer scrollTargetRef={chapterExperienceRef} />
 
       <Navbar
         accent={activeScene.accent}
@@ -150,7 +153,7 @@ function App() {
         onToggleAudio={handleToggleAudio}
       />
 
-      <main className="chapter-experience">
+      <main ref={chapterExperienceRef} className="chapter-experience">
         <div className="chapter-experience__sticky">
           <Hero scene={activeScene} activeId={activeSceneId} />
         </div>
